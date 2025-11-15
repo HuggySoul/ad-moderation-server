@@ -1,21 +1,24 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const { 
-  getAds, 
-  getAdById, 
-  approveAd, 
-  rejectAd, 
-  requestChanges 
-} = require('../../controllers/v1/adsController');
+const {
+  getAds,
+  getAdById,
+  approveAd,
+  rejectAd,
+  requestChanges,
+  getCategories,
+} = require("../../controllers/v1/adsController");
 
-router.get('/', getAds);
+router.get("/", getAds);
 
-router.get('/:id', getAdById);
+router.get("/categories", getCategories);
 
-router.post('/:id/approve', approveAd);
+router.get("/:id", getAdById);
 
-router.post('/:id/reject', rejectAd);
+router.post("/:id/approve", approveAd);
 
-router.post('/:id/request-changes', requestChanges);
+router.post("/:id/reject", rejectAd);
+
+router.post("/:id/request-changes", requestChanges);
 
 module.exports = router;
