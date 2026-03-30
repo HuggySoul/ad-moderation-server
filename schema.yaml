@@ -1,11 +1,7 @@
 openapi: 3.0.0
 info:
   title: API для модерации объявлений
-  description: Упрощенная версия системы модерации объявлений платформы Авито
   version: 1.0.0
-  contact:
-    name: Стажерское задание
-    url: https://avito.ru
 
 servers:
   - url: http://localhost:3001/api/v1
@@ -85,7 +81,7 @@ paths:
             enum: [asc, desc]
             default: desc
       responses:
-        '200':
+        "200":
           description: Список объявлений
           content:
             application/json:
@@ -95,11 +91,11 @@ paths:
                   ads:
                     type: array
                     items:
-                      $ref: '#/components/schemas/Advertisement'
+                      $ref: "#/components/schemas/Advertisement"
                   pagination:
-                    $ref: '#/components/schemas/Pagination'
-        '500':
-          $ref: '#/components/responses/InternalServerError'
+                    $ref: "#/components/schemas/Pagination"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
 
   /ads/{id}:
     get:
@@ -113,16 +109,16 @@ paths:
           schema:
             type: integer
       responses:
-        '200':
+        "200":
           description: Детальная информация об объявлении
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Advertisement'
-        '404':
-          $ref: '#/components/responses/NotFound'
-        '500':
-          $ref: '#/components/responses/InternalServerError'
+                $ref: "#/components/schemas/Advertisement"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
 
   /ads/{id}/approve:
     post:
@@ -136,7 +132,7 @@ paths:
           schema:
             type: integer
       responses:
-        '200':
+        "200":
           description: Объявление успешно одобрено
           content:
             application/json:
@@ -146,11 +142,11 @@ paths:
                   message:
                     type: string
                   ad:
-                    $ref: '#/components/schemas/Advertisement'
-        '404':
-          $ref: '#/components/responses/NotFound'
-        '500':
-          $ref: '#/components/responses/InternalServerError'
+                    $ref: "#/components/schemas/Advertisement"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
 
   /ads/{id}/reject:
     post:
@@ -175,12 +171,20 @@ paths:
                 reason:
                   type: string
                   description: Причина отклонения
-                  enum: [Запрещенный товар, Неверная категория, Некорректное описание, Проблемы с фото, Подозрение на мошенничество, Другое]
+                  enum:
+                    [
+                      Запрещенный товар,
+                      Неверная категория,
+                      Некорректное описание,
+                      Проблемы с фото,
+                      Подозрение на мошенничество,
+                      Другое,
+                    ]
                 comment:
                   type: string
                   description: Дополнительный комментарий
       responses:
-        '200':
+        "200":
           description: Объявление успешно отклонено
           content:
             application/json:
@@ -190,13 +194,13 @@ paths:
                   message:
                     type: string
                   ad:
-                    $ref: '#/components/schemas/Advertisement'
-        '400':
-          $ref: '#/components/responses/BadRequest'
-        '404':
-          $ref: '#/components/responses/NotFound'
-        '500':
-          $ref: '#/components/responses/InternalServerError'
+                    $ref: "#/components/schemas/Advertisement"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
 
   /ads/{id}/request-changes:
     post:
@@ -221,12 +225,20 @@ paths:
                 reason:
                   type: string
                   description: Причина запроса изменений
-                  enum: [Запрещенный товар, Неверная категория, Некорректное описание, Проблемы с фото, Подозрение на мошенничество, Другое]
+                  enum:
+                    [
+                      Запрещенный товар,
+                      Неверная категория,
+                      Некорректное описание,
+                      Проблемы с фото,
+                      Подозрение на мошенничество,
+                      Другое,
+                    ]
                 comment:
                   type: string
                   description: Дополнительный комментарий
       responses:
-        '200':
+        "200":
           description: Запрос изменений успешно отправлен
           content:
             application/json:
@@ -236,13 +248,13 @@ paths:
                   message:
                     type: string
                   ad:
-                    $ref: '#/components/schemas/Advertisement'
-        '400':
-          $ref: '#/components/responses/BadRequest'
-        '404':
-          $ref: '#/components/responses/NotFound'
-        '500':
-          $ref: '#/components/responses/InternalServerError'
+                    $ref: "#/components/schemas/Advertisement"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
 
   /stats/summary:
     get:
@@ -272,14 +284,14 @@ paths:
             type: string
             format: date
       responses:
-        '200':
+        "200":
           description: Общая статистика
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/StatsSummary'
-        '500':
-          $ref: '#/components/responses/InternalServerError'
+                $ref: "#/components/schemas/StatsSummary"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
 
   /stats/chart/activity:
     get:
@@ -309,16 +321,16 @@ paths:
             type: string
             format: date
       responses:
-        '200':
+        "200":
           description: Данные графика активности по дням
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/ActivityData'
-        '500':
-          $ref: '#/components/responses/InternalServerError'
+                  $ref: "#/components/schemas/ActivityData"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
 
   /stats/chart/decisions:
     get:
@@ -348,14 +360,14 @@ paths:
             type: string
             format: date
       responses:
-        '200':
+        "200":
           description: Распределение решений
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DecisionsData'
-        '500':
-          $ref: '#/components/responses/InternalServerError'
+                $ref: "#/components/schemas/DecisionsData"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
 
   /stats/chart/categories:
     get:
@@ -385,7 +397,7 @@ paths:
             type: string
             format: date
       responses:
-        '200':
+        "200":
           description: Распределение по категориям
           content:
             application/json:
@@ -393,8 +405,8 @@ paths:
                 type: object
                 additionalProperties:
                   type: integer
-        '500':
-          $ref: '#/components/responses/InternalServerError'
+        "500":
+          $ref: "#/components/responses/InternalServerError"
 
   /moderators/me:
     get:
@@ -402,14 +414,14 @@ paths:
       tags:
         - Модераторы
       responses:
-        '200':
+        "200":
           description: Информация о модераторе
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Moderator'
-        '500':
-          $ref: '#/components/responses/InternalServerError'
+                $ref: "#/components/schemas/Moderator"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
 
 components:
   schemas:
@@ -445,7 +457,7 @@ components:
           items:
             type: string
         seller:
-          $ref: '#/components/schemas/Seller'
+          $ref: "#/components/schemas/Seller"
         characteristics:
           type: object
           additionalProperties:
@@ -453,8 +465,8 @@ components:
         moderationHistory:
           type: array
           items:
-            $ref: '#/components/schemas/ModerationHistory'
-    
+            $ref: "#/components/schemas/ModerationHistory"
+
     Seller:
       type: object
       properties:
@@ -469,7 +481,7 @@ components:
         registeredAt:
           type: string
           format: date-time
-    
+
     ModerationHistory:
       type: object
       properties:
@@ -490,7 +502,7 @@ components:
         timestamp:
           type: string
           format: date-time
-    
+
     Pagination:
       type: object
       properties:
@@ -502,7 +514,7 @@ components:
           type: integer
         itemsPerPage:
           type: integer
-    
+
     StatsSummary:
       type: object
       properties:
@@ -522,7 +534,7 @@ components:
           type: number
         averageReviewTime:
           type: integer
-    
+
     ActivityData:
       type: object
       properties:
@@ -535,7 +547,7 @@ components:
           type: integer
         requestChanges:
           type: integer
-    
+
     DecisionsData:
       type: object
       properties:
@@ -545,7 +557,7 @@ components:
           type: number
         requestChanges:
           type: number
-    
+
     Moderator:
       type: object
       properties:
@@ -558,12 +570,12 @@ components:
         role:
           type: string
         statistics:
-          $ref: '#/components/schemas/ModeratorStats'
+          $ref: "#/components/schemas/ModeratorStats"
         permissions:
           type: array
           items:
             type: string
-    
+
     ModeratorStats:
       type: object
       properties:
@@ -579,7 +591,7 @@ components:
           type: integer
         approvalRate:
           type: number
-  
+
   responses:
     BadRequest:
       description: Некорректный запрос
@@ -592,7 +604,7 @@ components:
                 type: string
               message:
                 type: string
-    
+
     NotFound:
       description: Ресурс не найден
       content:
@@ -604,7 +616,7 @@ components:
                 type: string
               id:
                 type: integer
-    
+
     InternalServerError:
       description: Внутренняя ошибка сервера
       content:
